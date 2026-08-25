@@ -1,7 +1,7 @@
 {
   "name": "dirbeam",
   "version": "0.1.2",
-  "description": "Instantly browse, edit, and transfer files from any directory",
+  "description": "A two-way, mobile-friendly alternative to python -m http.server",
   "homepage": "https://github.com/ps1x/dirbeam#readme",
   "bugs": {
     "url": "https://github.com/ps1x/dirbeam/issues"

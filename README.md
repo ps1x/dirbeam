@@ -6,6 +6,8 @@
 
 DirBeam turns any directory into a fast, private file browser. It runs as a Node.js CLI and serves a responsive Preact SPA to desktop and mobile browsers.
 
+**Think of it as a two-way, mobile-friendly alternative to `python -m http.server`.** You keep the instant one-command workflow, while adding uploads, folder transfers, QR access, previews, editing, ZIP downloads, and optional access control.
+
 ```bash
 npx dirbeam
 ```
