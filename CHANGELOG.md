@@ -2,6 +2,13 @@
 
 All notable changes to DirBeam are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-08-25
+
+### Fixed
+
+- Restored clean Node.js 18 development installs by pinning the compatible Tailwind toolchain.
+- Replaced the ZIP dependency chain with `yazl` to remove Node 20-only transitive packages.
+
 ## [0.1.1] - 2026-08-25
 
 ### Changed

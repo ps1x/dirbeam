@@ -4,7 +4,7 @@ import { safePath, HttpError } from "../security.js";
 import { readJson } from "../utils.js";
 
 export async function zipRoute(req, res, { root, hidden }) {
-  const { ZipArchive } = await import("archiver");
+  const { ZipFile } = await import("yazl");
   const { paths = [] } = await readJson(req);
   if (!Array.isArray(paths) || !paths.length)
     throw new HttpError(400, "Select files first");
@@ -14,17 +14,21 @@ export async function zipRoute(req, res, { root, hidden }) {
     "Content-Disposition",
     'attachment; filename="dirbeam-download.zip"',
   );
-  const archive = new ZipArchive({ zlib: { level: 6 } });
-  archive.on("error", (err) => res.destroy(err));
-  archive.pipe(res);
+  const archive = new ZipFile();
+  archive.outputStream.on("error", (error) => res.destroy(error));
+  archive.outputStream.pipe(res);
   for (const value of paths) {
     const target = safePath(root, value, { allowHidden: hidden });
     const s = await fs.promises.stat(target);
     const name = path.basename(target);
-    if (s.isDirectory()) await addDirectory(archive, target, name, hidden);
-    else archive.file(target, { name });
+    if (s.isDirectory()) {
+      archive.addEmptyDirectory(`${name}/`);
+      await addDirectory(archive, target, name, hidden);
+    } else {
+      archive.addFile(target, name, { compress: true });
+    }
   }
-  await archive.finalize();
+  archive.end();
   return true;
 }
 
@@ -35,8 +39,10 @@ async function addDirectory(archive, dir, prefix, hidden) {
     const target = path.join(dir, entry.name);
     const name = path.posix.join(prefix, entry.name);
     if (entry.isDirectory()) {
-      archive.append("", { name: `${name}/` });
+      archive.addEmptyDirectory(`${name}/`);
       await addDirectory(archive, target, name, hidden);
-    } else if (entry.isFile()) archive.file(target, { name });
+    } else if (entry.isFile()) {
+      archive.addFile(target, name, { compress: true });
+    }
   }
 }
