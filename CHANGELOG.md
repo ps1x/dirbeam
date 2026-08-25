@@ -2,6 +2,12 @@
 
 All notable changes to DirBeam are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-08-25
+
+### Changed
+
+- Updated the streaming ZIP stack to remove a deprecated transitive dependency from clean installs.
+
 ## [0.1.0] - 2026-08-25
 
 ### Added

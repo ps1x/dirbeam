@@ -4,7 +4,7 @@ import { safePath, HttpError } from "../security.js";
 import { readJson } from "../utils.js";
 
 export async function zipRoute(req, res, { root, hidden }) {
-  const { default: archiver } = await import("archiver");
+  const { ZipArchive } = await import("archiver");
   const { paths = [] } = await readJson(req);
   if (!Array.isArray(paths) || !paths.length)
     throw new HttpError(400, "Select files first");
@@ -14,7 +14,7 @@ export async function zipRoute(req, res, { root, hidden }) {
     "Content-Disposition",
     'attachment; filename="dirbeam-download.zip"',
   );
-  const archive = archiver("zip", { zlib: { level: 6 } });
+  const archive = new ZipArchive({ zlib: { level: 6 } });
   archive.on("error", (err) => res.destroy(err));
   archive.pipe(res);
   for (const value of paths) {

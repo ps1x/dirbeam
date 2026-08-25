@@ -1,6 +1,6 @@
 {
   "name": "dirbeam",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Instantly browse, edit, and transfer files from any directory",
   "homepage": "https://github.com/ps1x/dirbeam#readme",
   "bugs": {
@@ -37,7 +37,7 @@
     "prepublishOnly": "npm run release:check"
   },
   "dependencies": {
-    "archiver": "^7.0.1",
+    "archiver": "^8.0.0",
     "busboy": "^1.6.0",
     "cac": "^6.7.14",
     "mime-types": "^3.0.1",
